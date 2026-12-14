@@ -1,0 +1,47 @@
+@page "/attendance"
+@using EventEase.Services
+@inject UserSessionService Session
+
+<h3>Attendance Tracker</h3>
+
+@if (Session.Registrations.Count == 0)
+{
+    <p>No registrations yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Event ID</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Session.Registrations)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.EventId</td>
+
+                    <td>
+                        @(item.IsAttended ? "Attended" : "Pending")
+                    </td>
+
+                    <td>
+                        <button class="btn btn-success"
+                                disabled="@item.IsAttended"
+                                @onclick="() => Session.MarkAttendance(item)">
+                            Mark Attendance
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a href="/">Back to Events</a>

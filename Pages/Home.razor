@@ -1,0 +1,32 @@
+﻿@page "/"
+@using EventEase.Models
+@using EventEase.Components
+
+<h1>EventEase</h1>
+
+<h3>Upcoming Events</h3>
+
+@foreach (var item in events)
+{
+    <EventCard EventData="@item" />
+}
+
+@code {
+    private List<Event> events = new()
+    {
+        new Event
+        {
+            Id = 1,
+            Name = "Tech Conference",
+            Date = new DateTime(2027, 1, 15),
+            Location = "Riyadh"
+        },
+        new Event
+        {
+            Id = 2,
+            Name = "Business Workshop",
+            Date = new DateTime(2027, 2, 20),
+            Location = "Jeddah"
+        }
+    };
+}

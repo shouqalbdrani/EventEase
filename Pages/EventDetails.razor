@@ -1,0 +1,16 @@
+@page "/events/{Id:int}"
+
+<h3>Event Details</h3>
+
+<p>Event ID: @Id</p>
+
+<a href="@($"/registration/{Id}")">
+    Register for Event
+</a>
+
+<a href="/">Back to Events</a>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+}

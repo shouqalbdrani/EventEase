@@ -1,0 +1,60 @@
+@using EventEase.Models
+
+<div class="event-card">
+
+    <div class="event-content">
+
+        <div class="event-icon">
+            @(EventData.Id == 1 ? "💻" : "💼")
+        </div>
+
+        <span class="event-category">
+            @(EventData.Id == 1 ? "Technology" : "Business")
+        </span>
+
+        <h3>@EventData.Name</h3>
+
+        <p>📅 @EventData.Date.ToString("dd MMM yyyy")</p>
+
+        <p>📍 @EventData.Location</p>
+
+        <details class="edit-event">
+            <summary>Edit Event</summary>
+
+            <label>Event Name</label>
+            <input class="form-control"
+                   @bind="EventData.Name"
+                   @bind:event="oninput" />
+
+            <label>Date</label>
+            <input type="date"
+                   class="form-control"
+                   @bind="EventData.Date" />
+
+            <label>Location</label>
+            <input class="form-control"
+                   @bind="EventData.Location"
+                   @bind:event="oninput" />
+        </details>
+
+        <div class="event-actions">
+
+            <a class="details-button"
+               href="@($"/events/{EventData.Id}")">
+                View Details
+            </a>
+
+            <a class="register-button"
+               href="@($"/registration/{EventData.Id}")">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Event EventData { get; set; } = new();
+}

@@ -1,0 +1,4 @@
+/Users/shouq/EventEase/bin/Release/net10.0/publish/wwwroot/index.html
+/Users/shouq/EventEase/bin/Release/net10.0/publish/EventEase.runtimeconfig.json
+/Users/shouq/EventEase/bin/Release/net10.0/publish/dotnet.js
+/Users/shouq/EventEase/bin/Release/net10.0/publish/web.config
